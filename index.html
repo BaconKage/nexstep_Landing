@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NexStep</title>
+<meta name="description" content="NexStep is one app that shapes itself to your business. Salons, gyms, clinics, studios, weddings and fests each get the modules they need.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NexStep: your business gets its own app">
+<meta property="og:description" content="One app that shapes itself to your business. Salons, gyms, clinics, studios, weddings and fests each get the modules they need.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&icon_names=android,arrow_forward,assignment_ind,badge,battery_full,calendar_month,card_membership,chat,check,confirmation_number,currency_rupee,event_note,expand_more,groups,handshake,home,hotel,monitoring,more_horiz,notifications,person_add,phone_iphone,qr_code_2,qr_code_scanner,signal_cellular_alt,star,wifi&display=block">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},2500);</script>
+<style>
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #FF9EC4; }
+
+:root{
+  /* Layout: split hero with a live phone; one pinned story; a switchboard of module keys beside the phone;
+     a staircase journey; one colour-block band; FAQ; download. The page re-themes to the business you pick.
+     Shape rule: buttons and chips are pills, surfaces and keys are 14px, inputs 10px, the phone is hardware. */
+  --paper:#F3F4F1;
+  --sunk:#E6E7E2;
+  --card:#FFFFFF;
+  --ink:#121315;
+  --ink-2:#3D3F44;
+  --muted:#676970;
+  --line:#D8D9D4;
+  --app:#FFFFFF;
+  --app-tile:#F1F2EE;
+  --app-line:#E6E7E2;
+  --bezel:#16171A;
+  --danger:#C8351F;
+  --shadow:rgba(18,19,21,.22);
+  --on-accent:#121315;
+  --accent:#FF9EC4;
+  --accent-deep:color-mix(in oklab, var(--accent) 55%, #121315);
+  --font:"Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --r:14px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --gut-l:max(clamp(16px, 4vw, 40px), env(safe-area-inset-left, 0px));
+  --gut-r:max(clamp(16px, 4vw, 40px), env(safe-area-inset-right, 0px));
+  --cycle:3200ms;
+  transition: --accent .6s var(--ease);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1012; --sunk:#1C1D20; --card:#17181B; --ink:#F0F0EB; --ink-2:#C6C7C1; --muted:#93958E; --line:#2C2E31;
+    --app:#141518; --app-tile:#222327; --app-line:#2C2E31; --bezel:#2E3034; --danger:#FF7A66; --shadow:rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1012; --sunk:#1C1D20; --card:#17181B; --ink:#F0F0EB; --ink-2:#C6C7C1; --muted:#93958E; --line:#2C2E31;
+  --app:#141518; --app-tile:#222327; --app-line:#2C2E31; --bezel:#2E3034; --danger:#FF7A66; --shadow:rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55;font-stretch:100%;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2,h3{text-wrap:balance;font-stretch:112%;letter-spacing:-.025em;line-height:1.04;font-weight:780}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:1.25em;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-feature-settings:"liga";font-variation-settings:"FILL" 0,"wght" 450,"GRAD" 0,"opsz" 24;width:1em;overflow:hidden;user-select:none;flex:none}
+.js:not(.ready) .intro{visibility:hidden}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;height:50px;padding:0 24px;border-radius:999px;font-weight:650;font-size:16px;text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:transform .15s var(--ease),background-color .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{height:40px;padding:0 17px;font-size:15px}
+.btn .ms{font-size:20px}
+
+/* ---------- Nav ---------- */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in oklab, var(--paper) 86%, transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:820;font-stretch:118%;font-size:19px;letter-spacing:-.02em}
+.mark{width:22px;height:22px;flex:none}
+.mark .mk-base{fill:currentColor}
+.mark .mk-top{fill:var(--accent)}
+.nav-links{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:560}
+.nav-links a{text-decoration:none;color:var(--ink-2);transition:color .2s}
+.nav-links a:hover{color:var(--ink)}
+@media (max-width:760px){ .nav-links{display:none} .nav-in .btn{margin-left:auto} }
+
+/* ---------- Phone (shared) ---------- */
+.phone{--w:300px;width:var(--w);aspect-ratio:300/622;flex:none;position:relative;z-index:1;background:var(--bezel);border-radius:calc(var(--w) * .16);padding:calc(var(--w) * .03);container-type:inline-size;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 50px 90px -40px var(--shadow),0 20px 34px -20px var(--shadow)}
+.ph-screen{position:relative;height:100%;overflow:hidden;background:var(--app);color:var(--ink);border-radius:calc(var(--w) * .13);display:flex;flex-direction:column;gap:3.6cqw;padding:0 5cqw 3.4cqw;font-size:4.2cqw;line-height:1.25}
+.ph-island{position:absolute;top:2.6cqw;left:50%;translate:-50% 0;width:29cqw;height:8.6cqw;border-radius:99px;background:#0A0A0B}
+.ph-status{display:flex;justify-content:space-between;align-items:center;height:13.6cqw;padding:2.4cqw 2.4cqw 0;font-size:3.7cqw;font-weight:650;flex:none}
+.ph-status .ms{font-size:3.9cqw}
+.ph-head{display:flex;align-items:center;gap:3cqw;flex:none}
+.ph-mark{width:11.6cqw;height:11.6cqw;border-radius:3.2cqw;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:820;font-size:3.2cqw;font-stretch:108%;letter-spacing:-.03em;flex:none}
+.ph-names{display:grid;min-width:0;flex:1}
+.ph-name{font-weight:760;font-size:4.5cqw;font-stretch:108%;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-sub{font-size:3.15cqw;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-avatar{width:9cqw;height:9cqw;border-radius:50%;background:var(--app-tile);display:grid;place-items:center;font-size:2.7cqw;font-weight:720;flex:none}
+.ph-card{background:var(--accent);color:var(--on-accent);border-radius:5cqw;padding:4.4cqw 4.6cqw;display:grid;gap:.8cqw;flex:none}
+.ph-card-l{font-size:3.2cqw;font-weight:600;opacity:.72}
+.ph-card-m{font-size:6cqw;font-weight:790;font-stretch:108%;letter-spacing:-.02em;line-height:1.08}
+.ph-card-s{font-size:3.3cqw;font-weight:500;opacity:.82}
+.ph-label{font-size:3.2cqw;font-weight:650;color:var(--muted);margin-bottom:-1cqw}
+.ph-tiles{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.6cqw;align-content:start}
+.ph-tile{aspect-ratio:1/.92;background:var(--app-tile);border-radius:4.2cqw;padding:3cqw;display:flex;flex-direction:column;justify-content:space-between;min-width:0;will-change:transform}
+.ph-tile .ms{font-size:6.6cqw}
+.ph-tile .tl{font-size:3.1cqw;font-weight:640;line-height:1.15;overflow:hidden;text-overflow:ellipsis}
+.ph-feed{display:grid}
+.ph-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3cqw;align-items:center;padding:2.3cqw 0;border-top:1px solid var(--app-line)}
+.ph-row:first-child{border-top:0;padding-top:.6cqw}
+.ph-row .ms{font-size:4.8cqw;width:9.4cqw;height:9.4cqw;line-height:9.4cqw;text-align:center;border-radius:50%;background:var(--app-tile)}
+.ph-row b{display:block;font-size:3.45cqw;font-weight:680;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-row i{display:block;font-style:normal;font-size:3cqw;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-tabs{margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--app-line);padding-top:2.4cqw;flex:none}
+.ph-tab{display:grid;justify-items:center;gap:.6cqw;font-size:2.65cqw;font-weight:620;color:var(--muted);min-width:0;text-align:center}
+.ph-tab span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-tab .ms{font-size:5.6cqw}
+.ph-tab.on{color:var(--ink)}
+.ph-tab.on .ms{font-variation-settings:"FILL" 1,"wght" 500,"GRAD" 0,"opsz" 24}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding-block:clamp(24px,5vh,64px) clamp(64px,10vh,120px)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(2.5rem, 1.2rem + 3.9vw, 4.15rem);font-weight:800;font-stretch:110%;letter-spacing:-.04em;line-height:1.06}
+.hero h1 .l1,.hero h1 .l2{display:block}
+.swap{display:inline-block;position:relative;white-space:nowrap;padding:0 .17em .02em;margin-left:.02em;border-radius:.16em;background:var(--accent);color:var(--on-accent);line-height:1.12;clip-path:inset(0 round .16em)}
+.swap-word{display:inline-block}
+.swap-word.old{position:absolute;left:.17em;top:0}
+.lead{margin-top:22px;font-size:clamp(1.08rem, .98rem + .4vw, 1.3rem);color:var(--ink-2);max-width:34ch;line-height:1.5}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.picker{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:34px}
+.picker-label{font-size:14px;color:var(--muted);font-weight:560}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;overflow:hidden;height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14.5px;font-weight:620;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .12s}
+.chip:hover{border-color:var(--ink)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.timing::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform-origin:left;animation:chipfill var(--cycle) linear forwards}
+@keyframes chipfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-stage{position:relative;display:grid;place-items:center;padding-top:8px}
+.stairs-bg{position:absolute;left:0;bottom:0;width:100%;height:clamp(180px, 34vh, 330px);fill:var(--accent);transform-origin:50% 100%;z-index:0}
+.hero .phone{--w:clamp(232px, min(30vw, calc((100svh - 190px) * .48)), 304px)}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-stage{margin-top:8px}
+  .hero .phone{--w:min(268px, 70vw)}
+  .stairs-bg{height:clamp(160px, 30vh, 260px)}
+}
+
+/* ---------- Mess -> one app ---------- */
+.mess{position:relative;border-top:1px solid var(--line)}
+.mess-stage{height:100svh;min-height:620px;display:grid;grid-template-rows:auto minmax(0,1fr);padding-top:calc(64px + clamp(20px,4vh,48px));padding-bottom:clamp(16px,3vh,32px)}
+.mess-stage > .wrap{width:100%}
+.mess-h{font-size:clamp(1.55rem, .95rem + 1.9vw, 2.65rem);max-width:30ch;font-weight:760;letter-spacing:-.03em;line-height:1.1;text-wrap:pretty}
+.mess-b{color:var(--ink)}
+.mess-field{position:relative;margin-top:clamp(12px,3vh,32px)}
+.frag{position:absolute;left:var(--x);top:var(--y);width:clamp(150px,15vw,214px);transform:rotate(var(--rot,0deg));background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;font-size:13.5px;line-height:1.35;box-shadow:0 18px 34px -22px var(--shadow);will-change:transform}
+.fr-src{font-size:11.5px;font-weight:650;color:var(--muted);margin-bottom:6px}
+.fr-meta{font-size:11.5px;color:var(--muted);margin-top:6px}
+.fr-big{font-size:18px;font-weight:760;font-stretch:108%;letter-spacing:-.01em}
+.fr-warn{color:var(--danger);font-weight:650;font-size:12.5px;margin-top:4px}
+.bub{width:fit-content;max-width:100%;background:var(--app-tile);border-radius:10px 10px 10px 3px;padding:6px 9px;margin-top:5px}
+.sheet{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:1px;background:var(--line);border:1px solid var(--line);font-size:12px;font-variant-numeric:tabular-nums}
+.sheet span{background:var(--card);padding:3px 6px;min-height:22px}
+.sheet span:nth-child(-n+3){font-weight:650;background:var(--app-tile)}
+.f-note{background-color:var(--card);background-image:repeating-linear-gradient(to bottom, transparent 0 22px, color-mix(in oklab, var(--line) 80%, transparent) 22px 23px);line-height:23px;font-style:italic;padding-top:8px}
+.f-note s{color:var(--muted)}
+.f-sticky{background:#FFE48A;color:#121315;border-color:#EDD06A;font-weight:650;font-size:15px;line-height:1.3;padding:18px 16px}
+.cal-row{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;margin-top:5px;font-size:12.5px}
+.cal-row .t{font-variant-numeric:tabular-nums;color:var(--muted)}
+.cal-row .ev{background:var(--app-tile);border-radius:6px;padding:4px 7px}
+.cal-row.clash .ev{outline:1.5px solid var(--danger)}
+.reg{display:grid;grid-template-columns:1fr repeat(4,auto);gap:3px 10px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.reg b{font-weight:600}
+.wave{display:flex;align-items:center;gap:2px;height:26px;margin-top:4px}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--muted)}
+.appicon{position:absolute;left:50%;top:50%;translate:-50% -50%;display:grid;justify-items:center;gap:10px;z-index:2}
+.appicon-tile{width:108px;height:108px;border-radius:26px;background:#16171A;display:grid;place-items:center;box-shadow:0 0 0 1px var(--line),0 30px 50px -24px var(--shadow)}
+.appicon-tile .mark{width:52px;height:52px;color:#F3F4F1}
+.appicon-name{font-size:14px;font-weight:650}
+.mess-end{position:absolute;left:50%;top:calc(50% + 92px);translate:-50% 0;width:min(560px,94%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;padding:0;margin:0;z-index:2}
+.mess-end li{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13.5px;font-weight:620}
+.mess-end .ms{font-size:17px}
+@media (max-width:700px){ .mess-end{top:calc(50% + 74px)} .mess-end li{height:28px;font-size:12.5px} }
+@media (max-width:700px){
+  .frag{width:136px;font-size:12px;padding:10px 11px}
+  .f-voice,.f-reg{display:none}
+  .f-chat{--x:0% !important;--y:0% !important}
+  .f-sheet{--x:57% !important;--y:2% !important}
+  .f-note{--x:0% !important;--y:60% !important}
+  .f-upi{--x:58% !important;--y:56% !important}
+  .f-cal{--x:2% !important;--y:82% !important}
+  .f-sticky{--x:56% !important;--y:84% !important}
+  .appicon-tile{width:88px;height:88px;border-radius:22px}
+  .appicon-tile .mark{width:42px;height:42px}
+}
+
+/* ---------- Section shells ---------- */
+.sec{padding-block:clamp(80px,10vw,140px)}
+.h2{font-size:clamp(2rem, 1rem + 3vw, 3.5rem)}
+.sub{margin-top:16px;font-size:clamp(1.05rem, .96rem + .35vw, 1.24rem);color:var(--ink-2);max-width:50ch;line-height:1.5}
+
+/* ---------- Configurator ---------- */
+.config{border-top:1px solid var(--line)}
+.cfg-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:34px}
+.cfg-count{font-size:14.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cfg-count strong{color:var(--ink);font-weight:750}
+.cfg-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,80px);align-items:start;margin-top:22px}
+.keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.key{appearance:none;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;min-height:96px;padding:12px 12px 11px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 3px 0 var(--line);cursor:pointer;transition:background-color .25s,border-color .25s,box-shadow .12s,transform .12s,color .25s}
+.key:hover{border-color:color-mix(in oklab, var(--ink) 40%, var(--line))}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.key .ms{font-size:23px}
+.key-l{font-size:14.5px;font-weight:630;line-height:1.2}
+.key .sw{position:absolute;top:13px;right:12px;width:24px;height:14px;border-radius:99px;background:var(--sunk);transition:background-color .25s}
+.key .sw::after{content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px var(--shadow);transition:transform .25s var(--ease)}
+.key[aria-pressed="true"]{background:var(--accent);border-color:var(--accent-deep);color:var(--on-accent);box-shadow:0 3px 0 var(--accent-deep)}
+.key[aria-pressed="true"]:active{box-shadow:0 1px 0 var(--accent-deep)}
+.key[aria-pressed="true"] .sw{background:#121315}
+.key[aria-pressed="true"] .sw::after{transform:translateX(10px);background:var(--accent)}
+.key-desc{margin-top:20px;min-height:3.2em;font-size:15.5px;color:var(--ink-2);max-width:56ch}
+.key-desc b{color:var(--ink);font-weight:700}
+.cfg-side{position:sticky;top:88px;display:grid;justify-items:center;gap:16px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--sunk);gap:2px}
+.seg button{height:34px;padding:0 15px;border-radius:999px;border:0;background:transparent;font-size:14px;font-weight:620;color:var(--ink-2);cursor:pointer;transition:background-color .2s,color .2s}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px var(--shadow)}
+.cfg-side .phone{--w:min(266px, 100%)}
+.phone-note{font-size:12.5px;color:var(--muted)}
+@media (max-width:900px){
+  .cfg-body{grid-template-columns:minmax(0,1fr)}
+  .cfg-side{position:static;order:-1}
+  .cfg-side .phone{--w:min(230px, 62vw)}
+  .keys{gap:7px}
+  .key{min-height:78px;padding:9px 8px;gap:10px}
+  .key .ms{font-size:20px}
+  .key-l{font-size:12.5px}
+  .key .sw{top:9px;right:8px;width:20px;height:12px}
+  .key .sw::after{width:8px;height:8px}
+  .key[aria-pressed="true"] .sw::after{transform:translateX(8px)}
+}
+@media (max-width:520px){ .keys{grid-template-columns:repeat(4,minmax(0,1fr))} .key .sw{display:none} }
+
+/* ---------- Journey staircase ---------- */
+.journey{border-top:1px solid var(--line)}
+.stair{list-style:none;padding:0;margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;position:relative}
+.st{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.st-block{height:calc(176px + var(--i) * 40px);background:var(--sunk);border-top:3px solid var(--ink);padding:16px 16px 0 14px;transition:background-color .45s var(--ease),color .45s var(--ease)}
+.st h3{font-size:clamp(1.15rem, .9rem + .7vw, 1.5rem);font-stretch:116%;letter-spacing:-.02em}
+.st p{margin-top:6px;font-size:15px;color:inherit;opacity:.8;line-height:1.45}
+.st.on .st-block{background:var(--accent);color:var(--on-accent)}
+.riya{position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);display:none;place-items:center;font-weight:800;font-size:18px;z-index:2;box-shadow:0 0 0 4px var(--paper)}
+.has-gsap .riya{display:grid}
+.riya-chip{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50% 0;white-space:nowrap;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:650;box-shadow:0 8px 18px -10px var(--shadow)}
+@media (max-width:900px){
+  .stair{grid-template-columns:minmax(0,1fr);gap:8px}
+  .st-block{height:auto;margin-left:calc(var(--i) * 4%);padding:14px 16px 16px;border-top:0;border-left:3px solid var(--ink)}
+  .has-gsap .riya{display:none}
+}
+
+/* ---------- Events band ---------- */
+.events{background:var(--accent);color:#121315}
+.events .sub{color:#2B2C30}
+.ev-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.ev-list{list-style:none;padding:0;margin-top:28px;display:grid;gap:12px;font-size:16px;font-weight:560}
+.ev-list li{display:flex;gap:10px;align-items:flex-start}
+.ev-list .ms{font-size:20px;margin-top:1px}
+.ev-art{position:relative;min-height:500px;display:flex;align-items:center;justify-content:flex-end}
+.sched{position:absolute;left:0;top:6%;width:min(250px,62%);transform:rotate(-5deg);background:#FFFFFF;color:#121315;border-radius:var(--r);padding:18px 18px 12px;box-shadow:0 30px 60px -28px rgba(18,19,21,.5)}
+.sched h3{font-size:15px;font-stretch:108%;letter-spacing:-.01em}
+.sched ol{list-style:none;padding:0;margin-top:10px;display:grid}
+.sched li{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #E6E7E2;font-size:14px;font-variant-numeric:tabular-nums}
+.sched li > span:last-child{display:flex;align-items:center;gap:6px}
+.sched li .tm{color:#676970}
+.sched li.done{color:#8A8C92}
+.sched li.done > span:last-child{text-decoration:line-through}
+.sched .now{background:#121315;color:#FFFFFF;border-radius:99px;padding:2px 8px;font-size:11.5px;font-weight:700}
+.pass{position:relative;width:300px;max-width:100%;height:410px;perspective:1300px;z-index:1;margin-right:4%}
+.pass-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s var(--ease)}
+.pass.flipped .pass-inner{transform:rotateY(180deg)}
+.pass-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:#FFFFFF;color:#121315;border-radius:18px;padding:22px 22px 18px;display:flex;flex-direction:column;box-shadow:0 40px 70px -30px rgba(18,19,21,.55)}
+.pass-back{transform:rotateY(180deg);align-items:center;justify-content:center;text-align:center;gap:14px}
+.pass-top{display:flex;align-items:center;gap:12px}
+.pass-mark{width:46px;height:46px;border-radius:12px;background:var(--accent);display:grid;place-items:center;font-weight:820;font-size:14px;font-stretch:108%}
+.pass-top b{display:block;font-size:18px;font-stretch:110%;letter-spacing:-.01em}
+.pass-top span{font-size:13px;color:#676970}
+.pass-top div span{display:block}
+.pass dl{margin:22px 0 0;display:grid;gap:12px}
+.pass dt{font-size:12px;color:#676970;font-weight:600}
+.pass dd{margin:2px 0 0;font-size:16px;font-weight:650}
+.perf{position:relative;margin:20px -22px 16px;border-top:2px dashed #D8D9D4}
+.perf::before,.perf::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--accent)}
+.perf::before{left:-11px}
+.perf::after{right:-11px}
+.pass-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:auto}
+.pass-foot small{display:block;font-size:12px;color:#676970;font-weight:600}
+.pass-foot b{display:block;white-space:nowrap;font-size:15.5px;font-stretch:108%;letter-spacing:-.01em;margin-top:2px}
+.flip{height:38px;padding:0 15px;border-radius:999px;border:0;background:#121315;color:#FFFFFF;font-size:14px;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;flex:none}
+.flip .ms{font-size:18px}
+.qr{width:190px;color:#121315}
+.qr svg{display:block;width:100%;height:auto}
+.pass-back p{font-size:14px;color:#3D3F44;max-width:22ch}
+@media (max-width:900px){
+  .ev-grid{grid-template-columns:minmax(0,1fr)}
+  .ev-art{min-height:520px;justify-content:center}
+  .pass{margin-right:0;margin-left:18%}
+  .sched{top:0}
+}
+@media (max-width:480px){ .pass{margin-left:22%;width:250px;height:420px} .sched{width:200px} }
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid var(--line)}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,96px);align-items:start}
+.faq-side p{margin-top:16px;color:var(--ink-2)}
+.faq-side a{font-weight:650}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-size:clamp(1.05rem, 1rem + .3vw, 1.22rem);font-weight:650;cursor:pointer;letter-spacing:-.01em}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .ms{font-size:24px;color:var(--muted);transition:transform .3s var(--ease)}
+.qa details[open] summary .ms{transform:rotate(180deg)}
+.qa-a{overflow:hidden}
+.qa-a p{padding-bottom:22px;color:var(--ink-2);max-width:60ch}
+@media (max-width:860px){ .faq-grid{grid-template-columns:minmax(0,1fr)} }
+
+/* ---------- Get the app ---------- */
+.get{border-top:1px solid var(--line)}
+.get-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:start}
+.get h2{font-size:clamp(2.4rem, 1.2rem + 3.8vw, 4.4rem);font-weight:800;font-stretch:116%;letter-spacing:-.04em}
+.dl{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:36px}
+.qr-card{background:#FFFFFF;color:#121315;border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 10px;width:176px;display:grid;gap:6px;justify-items:center}
+.qr-card .qr{width:146px}
+.qr-card p{font-size:12.5px;color:#3D3F44;text-align:center;line-height:1.3}
+.stores{display:grid;gap:10px}
+.talk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,34px)}
+.talk h3{font-size:1.5rem;font-stretch:114%}
+.talk > p{margin-top:8px;color:var(--ink-2);font-size:15.5px}
+.field{display:grid;gap:6px;margin-top:16px}
+.field label{font-size:14px;font-weight:650}
+.field input,.field select{height:48px;border-radius:10px;border:1px solid var(--line);background:var(--paper);padding:0 14px;font-size:16px;width:100%;transition:border-color .2s}
+.field input:focus,.field select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in oklab, var(--accent) 60%, transparent)}
+.field .err{font-size:13px;color:var(--danger);min-height:0}
+.field.bad input{border-color:var(--danger)}
+.talk .btn{margin-top:22px;width:100%}
+.done-msg{display:grid;gap:10px;padding-block:8px}
+.done-msg .ms{font-size:40px;width:auto;color:var(--ink);font-variation-settings:"FILL" 1,"wght" 500,"GRAD" 0,"opsz" 40}
+.done-msg b{font-size:1.4rem;font-stretch:114%;letter-spacing:-.02em}
+.done-msg p{color:var(--ink-2)}
+@media (max-width:900px){ .get-grid{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:700px){ .qr-card{display:none} }
+
+/* ---------- Footer ---------- */
+.foot{overflow:clip;border-top:1px solid var(--line);padding-block:clamp(56px,8vw,96px) 28px}
+.word{display:flex;white-space:nowrap;font-size:min(13.6vw, 12.6rem);font-weight:860;font-stretch:122%;letter-spacing:-.055em;line-height:.86;cursor:pointer;user-select:none;width:fit-content;background:none;border:0;padding:0 .04em 0 0;text-align:left}
+.word span{display:inline-block}
+.word .t{display:none;color:var(--accent)}
+.has-gsap .word .t{display:inline-block}
+.word-cap{margin-top:16px;color:var(--muted);font-size:15px}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;margin-top:56px;font-size:14px;color:var(--muted)}
+.foot-row nav{display:flex;flex-wrap:wrap;gap:22px}
+.foot-row a{text-decoration:none}
+.foot-row a:hover{color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){
+  :root{transition:none}
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="NexStep, back to top">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-base" d="M2 22V16H8V10H14V22Z"/><path class="mk-top" d="M14 4H22V22H14Z"/></svg>
+      <span>NexStep</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#modules">Modules</a>
+      <a href="#journey">Journey</a>
+      <a href="#events">Events</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-ink btn-sm" href="#get">Get the app</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero: the page behaves like the shell app. Pick a business and everything re-themes. -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-title" class="intro">
+          <span class="l1">Your <span class="swap" id="swap"><span class="swap-word">salon</span></span></span>
+          <span class="l2">gets its own app.</span>
+        </h1>
+        <p class="lead intro">Install NexStep once. Tell us what you run, and we switch on the parts it needs.</p>
+        <div class="cta-row intro">
+          <a class="btn btn-ink" href="#get">Get the app</a>
+          <a class="btn btn-ghost" href="#talk">Talk to us</a>
+        </div>
+        <div class="picker intro" role="group" aria-label="Preview NexStep for a type of business">
+          <span class="picker-label">Try it for</span>
+          <div class="chips" data-chips="hero"></div>
+        </div>
+      </div>
+      <div class="hero-stage intro">
+        <div class="phone" id="hero-phone" aria-hidden="true"></div>
+      </div>
+    </div>
+    <svg class="stairs-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100V84H20V67H40V50H60V25H80V0H100V100Z"/></svg>
+    <p class="sr-only" aria-live="polite" id="live"></p>
+  </section>
+
+  <!-- The mess: scattered tools get pulled into one app icon as you scroll -->
+  <section class="mess" id="why" aria-labelledby="mess-title">
+    <div class="mess-stage">
+      <div class="wrap">
+        <h2 id="mess-title" class="mess-h"><span class="mess-a">Right now your business runs on WhatsApp, a spreadsheet, a notebook and memory.</span> <span class="mess-b">NexStep pulls it into one app with your name on it.</span></h2>
+      </div>
+      <div class="wrap" style="display:grid;min-height:0">
+        <div class="mess-field" aria-hidden="true">
+          <div class="frag f-chat" style="--x:3%;--y:4%;--rot:-6deg">
+            <p class="fr-src">WhatsApp</p>
+            <p class="bub">Is the 6 pm slot free tomorrow?</p>
+            <p class="bub">Hello??</p>
+            <p class="fr-meta">Seen 10:42 pm</p>
+          </div>
+          <div class="frag f-sheet" style="--x:74%;--y:0%;--rot:4deg">
+            <p class="fr-src">clients_FINAL_v3.xlsx</p>
+            <div class="sheet"><span>Name</span><span>Plan</span><span>Paid</span><span>Riya</span><span>3 mo</span><span>?</span><span>Karan</span><span>6 mo</span><span>yes</span><span>Neha</span><span></span><span>call</span></div>
+          </div>
+          <div class="frag f-reg" style="--x:29%;--y:2%;--rot:-2deg">
+            <p class="fr-src">Attendance register</p>
+            <div class="reg"><b>Riya</b><span>P</span><span>P</span><span>A</span><span>P</span><b>Karan</b><span>P</span><span>A</span><span>A</span><span>?</span><b>Neha</b><span>P</span><span>P</span><span>P</span><span>P</span></div>
+          </div>
+          <div class="frag f-voice" style="--x:53%;--y:10%;--rot:5deg">
+            <p class="fr-src">Voice note from Priya</p>
+            <div class="wave"><i style="height:40%"></i><i style="height:70%"></i><i style="height:45%"></i><i style="height:90%"></i><i style="height:60%"></i><i style="height:30%"></i><i style="height:75%"></i><i style="height:100%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:85%"></i><i style="height:40%"></i><i style="height:25%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:30%"></i></div>
+            <p class="fr-meta">0:47, not played</p>
+          </div>
+          <div class="frag f-note" style="--x:1%;--y:50%;--rot:3deg">
+            <p>Call Riya about renewal!!</p>
+            <p><s>Ask Karan for fees</s></p>
+            <p>Karan again??</p>
+          </div>
+          <div class="frag f-upi" style="--x:78%;--y:44%;--rot:-4deg">
+            <p class="fr-src">UPI</p>
+            <p class="fr-big">₹2,500 received</p>
+            <p>from Karan S.</p>
+            <p class="fr-warn">For which month?</p>
+          </div>
+          <div class="frag f-cal" style="--x:17%;--y:74%;--rot:-3deg">
+            <p class="fr-src">Calendar, Saturday</p>
+            <div class="cal-row"><span class="t">11:30</span><span class="ev">Hair spa, Meghna</span></div>
+            <div class="cal-row clash"><span class="t">11:30</span><span class="ev">Haircut, Divya</span></div>
+            <p class="fr-warn">Double booked</p>
+          </div>
+          <div class="frag f-sticky" style="--x:62%;--y:72%;--rot:6deg">Who hasn't paid for March?</div>
+          <div class="appicon">
+            <div class="appicon-tile"><svg class="mark" viewBox="0 0 24 24"><path class="mk-base" d="M2 22V16H8V10H14V22Z"/><path class="mk-top" d="M14 4H22V22H14Z"/></svg></div>
+            <span class="appicon-name" data-preset-name>Kesh Studio</span>
+          </div>
+          <ul class="mess-end">
+            <li><span class="ms">chat</span>Chat</li>
+            <li><span class="ms">calendar_month</span>Bookings</li>
+            <li><span class="ms">card_membership</span>Plans</li>
+            <li><span class="ms">currency_rupee</span>Payments</li>
+            <li><span class="ms">qr_code_scanner</span>Check-in</li>
+            <li><span class="ms">notifications</span>Reminders</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Configurator: modules are switches; the phone rebuilds as you flip them -->
+  <section class="sec config" id="modules" aria-labelledby="cfg-title">
+    <div class="wrap">
+      <h2 class="h2 rv" id="cfg-title">Switch on what you need. Leave the rest.</h2>
+      <p class="sub rv">Every module is a switch. Start from a business like yours, then add or remove anything. The app changes as you go.</p>
+      <div class="cfg-bar">
+        <div class="picker" style="margin-top:0" role="group" aria-label="Start from a business type">
+          <span class="picker-label">Start from</span>
+          <div class="chips" data-chips="config"></div>
+        </div>
+        <p class="cfg-count" aria-live="polite"><strong id="cfg-count">7</strong> <span id="cfg-count-l">modules on</span></p>
+      </div>
+      <div class="cfg-body">
+        <div class="cfg-keys">
+          <div class="keys" id="keys" role="group" aria-label="Modules"></div>
+          <p class="key-desc" id="key-desc"></p>
+        </div>
+        <div class="cfg-side">
+          <div class="seg" role="group" aria-label="See the app as">
+            <button type="button" data-role="owner" aria-pressed="true">Owner</button>
+            <button type="button" data-role="staff" aria-pressed="false">Staff</button>
+            <button type="button" data-role="client" aria-pressed="false">Client</button>
+          </div>
+          <div class="phone" id="cfg-phone" aria-hidden="true"></div>
+          <p class="phone-note">Sample data</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey: the sale-to-handoff flow as a staircase -->
+  <section class="sec journey" id="journey" aria-labelledby="steps-title">
+    <div class="wrap">
+      <h2 class="h2 rv" id="steps-title">Every client, one step at a time.</h2>
+      <p class="sub rv">Follow Riya from her first message to her first renewal. At each step, NexStep already knows the next one.</p>
+      <ol class="stair" id="stair">
+        <li class="st" style="--i:0"><div class="st-block"><h3>Asks</h3><p>Riya messages you on WhatsApp. She's saved as a lead with a follow-up date.</p></div></li>
+        <li class="st" style="--i:1"><div class="st-block"><h3>Tries</h3><p>She books a first session. Her <span data-noun="staff">stylist</span> sees it on their phone.</p></div></li>
+        <li class="st" style="--i:2"><div class="st-block"><h3>Buys</h3><p>She picks <span data-noun="plan">a 6-visit package</span>. The price and dates fill in.</p></div></li>
+        <li class="st" style="--i:3"><div class="st-block"><h3>Pays</h3><p>A UPI link goes out. The receipt sends itself.</p></div></li>
+        <li class="st" style="--i:4"><div class="st-block"><h3>Starts</h3><p>She's handed to her <span data-noun="staff">stylist</span> with every note from the sale.</p></div></li>
+        <li class="st" style="--i:5"><div class="st-block"><h3>Stays</h3><p>A reminder goes out before her <span data-noun="planShort">package</span> runs out. She renews.</p></div></li>
+        <li class="riya" id="riya" aria-hidden="true">R<span class="riya-chip" id="riya-chip">New lead</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Events: one colour-block band in the current accent -->
+  <section class="sec events" id="events" aria-labelledby="ev-title">
+    <div class="wrap ev-grid">
+      <div>
+        <h2 class="h2 rv" id="ev-title">Weddings and fests get an app too. Just for the weekend.</h2>
+        <p class="sub">Guests install NexStep and join with your link. They see the schedule, their room, their pickup and their pass. When it's over, you switch it off.</p>
+        <ul class="ev-list">
+          <li><span class="ms" aria-hidden="true">check</span>Change the schedule once and every guest sees it.</li>
+          <li><span class="ms" aria-hidden="true">check</span>Rooms and airport pickups live with each guest.</li>
+          <li><span class="ms" aria-hidden="true">check</span>Passes scan at the gate, so you know who's in.</li>
+        </ul>
+      </div>
+      <div class="ev-art">
+        <div class="sched" aria-label="Sample wedding schedule for Saturday">
+          <h3>Saturday</h3>
+          <ol>
+            <li class="done"><span class="tm">10:00</span><span>Haldi</span></li>
+            <li><span class="tm">16:00</span><span>Mehendi <span class="now">Now</span></span></li>
+            <li><span class="tm">19:30</span><span>Sangeet</span></li>
+            <li><span class="tm">23:00</span><span>Late dinner</span></li>
+          </ol>
+        </div>
+        <div class="pass" id="pass">
+          <div class="pass-inner">
+            <div class="pass-face pass-front">
+              <div class="pass-top"><span class="pass-mark">M&amp;K</span><div><b>Meera &amp; Kabir</b><span>12 to 14 Feb, Udaipur</span></div></div>
+              <dl>
+                <div><dt>Guest</dt><dd>Sudha Iyer</dd></div>
+                <div><dt>Room</dt><dd>214, Lake wing</dd></div>
+                <div><dt>Airport pickup</dt><dd>Sat 9:40 am, Cab 3</dd></div>
+              </dl>
+              <div class="perf" aria-hidden="true"></div>
+              <div class="pass-foot"><div><small>Tonight</small><b>Sangeet, 7:30 pm</b></div><button class="flip" type="button" data-flip><span class="ms" aria-hidden="true">qr_code_2</span>My QR</button></div>
+            </div>
+            <div class="pass-face pass-back">
+              <div class="qr" id="pass-qr"></div>
+              <p>Show this at the welcome desk.</p>
+              <button class="flip" type="button" data-flip>Back to pass</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-grid">
+      <div class="faq-side">
+        <h2 class="h2 rv" id="faq-title">Questions owners ask</h2>
+        <p>Something else on your mind? <a href="#talk">Talk to us</a>.</p>
+      </div>
+      <div class="qa">
+        <details><summary>Is it really one app for everyone?<span class="ms" aria-hidden="true">expand_more</span></summary><div class="qa-a"><p>Yes. You, your staff and your clients all install NexStep. Inside, everyone sees your business with your name, and only the modules you switched on.</p></div></details>
+        <details><summary>Who picks my modules?<span class="ms" aria-hidden="true">expand_more</span></summary><div class="qa-a"><p>You can, or we can do it with you on a call. Tell us how your business runs and we set up the modules, your services and your team.</p></div></details>
+        <details><summary>Can I change modules later?<span class="ms" aria-hidden="true">expand_more</span></summary><div class="qa-a"><p>Any time. Switch a module on for the wedding season and off when it's done. What you entered stays with your business.</p></div></details>
+        <details><summary>Will each staff member see everything?<span class="ms" aria-hidden="true">expand_more</span></summary><div class="qa-a"><p>No. Each role sees only what their job needs. A stylist sees their chair for the day, the owner sees the money.</p></div></details>
+        <details><summary>Is my business data kept separate?<span class="ms" aria-hidden="true">expand_more</span></summary><div class="qa-a"><p>Yes. Every business has its own space in NexStep, and nobody outside it can see your clients, sales or payments.</p></div></details>
+        <details><summary>My business isn't on your list.<span class="ms" aria-hidden="true">expand_more</span></summary><div class="qa-a"><p>Tell us how it runs. If you have clients, bookings, payments or guests, the modules most likely cover it.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get the app -->
+  <section class="sec get" id="get" aria-labelledby="get-title">
+    <div class="wrap get-grid">
+      <div>
+        <h2 id="get-title" class="rv">Your next step is one download.</h2>
+        <p class="sub">Install NexStep now. When you're ready, we switch on your modules with you.</p>
+        <div class="dl">
+          <div class="qr-card"><div class="qr" id="dl-qr"></div><p>Scan with your phone camera</p></div>
+          <div class="stores">
+            <a class="btn btn-ink" id="dl-android" href="#get"><span class="ms" aria-hidden="true">android</span>Download for Android</a>
+            <a class="btn btn-ink" id="dl-ios" href="#get"><span class="ms" aria-hidden="true">phone_iphone</span>Download for iPhone</a>
+          </div>
+        </div>
+      </div>
+      <form class="talk" id="talk" novalidate>
+        <div id="talk-form">
+          <h3>Talk to us</h3>
+          <p>Leave your number. We'll call, ask how your business runs and switch on the right modules.</p>
+          <div class="field" id="f-name"><label for="t-name">Your name</label><input id="t-name" name="name" autocomplete="name" required><span class="err" id="e-name"></span></div>
+          <div class="field" id="f-phone"><label for="t-phone">WhatsApp number</label><input id="t-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required><span class="err" id="e-phone"></span></div>
+          <div class="field"><label for="t-biz">What do you run?</label>
+            <select id="t-biz" name="business">
+              <option value="salon">A salon</option><option value="gym">A gym</option><option value="clinic">A clinic</option><option value="studio">A studio or classes</option><option value="wedding">A wedding</option><option value="fest">A fest or event</option><option value="other">Something else</option>
+            </select>
+          </div>
+          <button class="btn btn-ink" type="submit">Request a call</button>
+        </div>
+        <div class="done-msg" id="talk-done" hidden>
+          <span class="ms" aria-hidden="true">check</span>
+          <b id="done-title">Thanks.</b>
+          <p id="done-text"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <button class="word" id="word" type="button" aria-label="NexStep. Play the name animation again."><span class="w1">Nex</span><span class="t" aria-hidden="true">t</span><span class="w2">Step</span></button>
+    <p class="word-cap">The next step, minus the t.</p>
+    <div class="foot-row">
+      <p>© 2026 MyGym. NexStep is a MyGym product.</p>
+      <nav aria-label="Footer"><a href="#modules">Modules</a><a href="#events">Events</a><a href="#faq">FAQ</a><a href="/privacy">Privacy</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* ---- Links to fill in before launch ---- */
+  var LINKS = {
+    android: 'https://play.google.com/store/apps/details?id=com.mygym.mobile', // package id from apps/mobile/app.json
+    ios: '#get'                                                               // TODO: App Store link once the listing is live
+  };
+
+  var CYCLE_MS = 3200;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var G = window.gsap, ST = window.ScrollTrigger;
+  if (G && ST) { G.registerPlugin(ST); document.documentElement.classList.add('has-gsap'); }
+  var root = document.documentElement;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ---- Data ---- */
+  var MODULES = {
+    bookings: { n:'Bookings', i:'calendar_month', d:'Clients pick a free slot themselves. No back and forth on WhatsApp.', r:{ owner:'Bookings', staff:'Bookings', client:'Book' } },
+    leads:    { n:'Leads', i:'person_add', d:'Every enquiry gets a name, a source and a follow-up date.', r:{ owner:'Leads', staff:'Leads' } },
+    trials:   { n:'Trials', i:'handshake', d:'Book consults and first sessions, then see who turned up.', r:{ owner:'Trials', staff:'Trials' } },
+    plans:    { n:'Plans', i:'card_membership', d:'Memberships and packages with prices and dates that fill themselves in.', r:{ owner:'Plans', staff:'Plans', client:'My plan' } },
+    payments: { n:'Payments', i:'currency_rupee', d:'Send a UPI link. The receipt goes out on its own.', r:{ owner:'Payments', client:'Pay' } },
+    handoff:  { n:'Onboarding', i:'assignment_ind', d:'After the sale, the client goes to the right person with every note.', r:{ owner:'Onboarding', staff:'New clients' } },
+    chat:     { n:'Chat', i:'chat', d:'Message clients inside the app, with their history beside you.', r:{ owner:'Chat', staff:'Chat', client:'Chat' } },
+    checkin:  { n:'Check-in', i:'qr_code_scanner', d:'Scan in at the door. Attendance keeps itself.', r:{ owner:'Check-in', staff:'Scan', client:'My QR' } },
+    team:     { n:'Team', i:'badge', d:'Add staff and choose what each person can see.', r:{ owner:'Team' } },
+    reminders:{ n:'Reminders', i:'notifications', d:'Renewals, dues and visits get a nudge at the right time.', r:{ owner:'Reminders', client:'Alerts' } },
+    tickets:  { n:'Passes', i:'confirmation_number', d:'Sell passes and scan them at the gate.', r:{ owner:'Passes', staff:'Scan passes', client:'My pass' } },
+    schedule: { n:'Schedule', i:'event_note', d:'The lineup for the day, updated for everyone at once.', r:{ owner:'Schedule', staff:'Schedule', client:'Schedule' } },
+    guests:   { n:'Guest list', i:'groups', d:'RSVPs, plus-ones and who has arrived.', r:{ owner:'Guests', staff:'Guests' } },
+    stay:     { n:'Travel & stay', i:'hotel', d:'Rooms, airport pickups and who is in which cab.', r:{ owner:'Stay', staff:'Pickups', client:'My stay' } },
+    progress: { n:'Progress', i:'monitoring', d:'Workouts, steps and notes from the coach.', r:{ owner:'Progress', staff:'Progress', client:'Progress' } },
+    feedback: { n:'Feedback', i:'star', d:'Ask for a rating after every visit.', r:{ owner:'Feedback', client:'Rate us' } }
+  };
+  var ORDER = ['bookings','leads','trials','plans','payments','handoff','chat','checkin','team','reminders','tickets','schedule','guests','stay','progress','feedback'];
+
+  var PRESETS = {
+    salon:  { chip:'Salon', word:'salon', name:'Kesh Studio', sub:'Hair and skin, Indiranagar', mark:'KS', accent:'#FF9EC4',
+      mods:['bookings','plans','payments','reminders','chat','team','feedback'],
+      roles:{ owner:'Owner', staff:'Stylist', client:'Client' },
+      nouns:{ staff:'stylist', plan:'a 6-visit package', planShort:'package' },
+      card:{ client:['Next visit','Sat 11:30 · Hair spa','With Ritu, 60 min'], staff:['Your chair today','9 appointments','First at 10:00 with Meghna'], owner:['Today','₹18,400 collected','14 visits booked, 2 packages sold'] } },
+    gym:    { chip:'Gym', word:'gym', name:'Rep House', sub:'Strength club, Koramangala', mark:'RH', accent:'#C6EE3A',
+      mods:['leads','trials','plans','payments','handoff','checkin','progress','team','reminders'],
+      roles:{ owner:'Owner', staff:'Coach', client:'Member' },
+      nouns:{ staff:'coach', plan:'a 3-month plan', planShort:'plan' },
+      card:{ client:['Today','Push day, 6 exercises','Coach Arjun left you a note'], staff:['Your floor today','11 members','3 first sessions after a sale'], owner:['This week','23 new enquiries','8 trials booked, 5 renewals due'] } },
+    wedding:{ chip:'Wedding', word:'wedding', name:'Meera & Kabir', sub:'12 to 14 Feb, Udaipur', mark:'M&K', accent:'#FF9257',
+      mods:['guests','schedule','stay','chat','reminders','checkin'],
+      roles:{ owner:'Host', staff:'Planner', client:'Guest' },
+      card:{ client:['Up next','Sangeet, 7:30 pm','Poolside lawn, dress code pastel'], staff:['Pickups today','18 guests','Next flight lands 9:40 am'], owner:['Guests','212 of 260 arrived','31 rooms checked in'] } },
+    clinic: { chip:'Clinic', word:'clinic', name:'Sahaj Physio', sub:'Physiotherapy, HSR Layout', mark:'SP', accent:'#74D8C6',
+      mods:['bookings','trials','payments','progress','reminders','chat'],
+      roles:{ owner:'Owner', staff:'Physio', client:'Patient' },
+      nouns:{ staff:'physio', plan:'an 8-session pack', planShort:'pack' },
+      card:{ client:['Next session','Tue 5:00 pm','Knee rehab, session 4 of 8'], staff:['Your patients today','7 sessions','Next is Farhan at 2:30 pm'], owner:['Today','₹12,600 collected','2 new patients, 1 no-show'] } },
+    fest:   { chip:'Fest', word:'fest', name:'Lantern Fest', sub:'Music and food, 3 days', mark:'LF', accent:'#A796FF',
+      mods:['tickets','schedule','checkin','payments','chat','feedback'],
+      roles:{ owner:'Organiser', staff:'Crew', client:'Visitor' },
+      card:{ client:['Your pass','Day 2, Gate C','Tap to show your QR'], staff:['Gate C','1,284 scanned','Busiest around 6 pm'], owner:['Day 2','8,900 passes sold','₹4.1 lakh at food stalls'] } },
+    studio: { chip:'Studio', word:'studio', name:'Riyaaz Music Studio', sub:'Vocals and tabla, Jayanagar', mark:'RM', accent:'#FFC845',
+      mods:['schedule','plans','payments','chat','progress','reminders','leads'],
+      roles:{ owner:'Owner', staff:'Teacher', client:'Student' },
+      nouns:{ staff:'teacher', plan:'a term of classes', planShort:'term' },
+      card:{ client:['Next class','Thu 6:30 pm','Hindustani vocals, Batch B'], staff:['Your batches today','3 batches','27 students'], owner:['This month','₹1,42,000 in fees','6 students yet to pay'] } }
+  };
+  /* Sample activity shown under the tiles: [icon, title, detail] */
+  var FEED = {
+    salon:{ client:[['card_membership','Glow package','4 of 6 visits left'],['notifications','Reminder','Hair spa tomorrow at 11:30']],
+            staff:[['calendar_month','10:00 Meghna','Haircut and blow-dry'],['calendar_month','11:30 Ananya','Hair spa, 60 min']],
+            owner:[['currency_rupee','₹2,500 from Divya','Glow package, paid by UPI'],['star','New 5-star rating','From Ananya, after her hair spa']] },
+    gym:{ client:[['monitoring','8,420 steps today','Goal is 10,000'],['card_membership','3-month plan','52 days left']],
+          staff:[['assignment_ind','New member: Riya','First session at 7:00 am'],['handshake','Trial at 6:30 pm','Karan, referred by Neha']],
+          owner:[['person_add','5 new leads today','2 from Instagram, 3 walk-ins'],['notifications','5 renewals due','₹31,500 this week']] },
+    wedding:{ client:[['hotel','Room 214, Lake wing','Check-out Sunday, 11:00 am'],['event_note','Tomorrow','Pheras at 10:30 am']],
+              staff:[['hotel','Cab 3 to the airport','Leaves 9:00 am with 4 guests'],['groups','Iyer family','6 guests, rooms 210 to 214']],
+              owner:[['groups','48 guests still to arrive','Most on the 4 pm flight'],['chat','Schedule update sent','Mehendi moved to 4 pm']] },
+    clinic:{ client:[['monitoring','Home exercises','3 of 4 done today'],['card_membership','8-session pack','4 sessions left']],
+             staff:[['calendar_month','2:30 pm Farhan','Shoulder, session 2'],['calendar_month','4:00 pm Lata','Back pain, first visit']],
+             owner:[['handshake','2 new patients','Both booked a full pack'],['notifications','1 no-show','Reminder sent for Thursday']] },
+    fest:{ client:[['event_note','Main stage, 8 pm','The headline act'],['currency_rupee','Food wallet','₹640 left to spend']],
+           staff:[['qr_code_scanner','Gate C','22 passes a minute'],['chat','Crew update','Gate B needs two more people']],
+           owner:[['confirmation_number','Day 3 passes','Almost sold out'],['star','Food stalls','Rated 4.6 by visitors']] },
+    studio:{ client:[['event_note','Riyaaz for today','Raag Yaman, 20 minutes'],['currency_rupee','Term fees','Paid till March']],
+             staff:[['event_note','Batch B, 6:30 pm','Room 2, 9 students'],['chat','Message from a parent','Tanvi will miss Thursday']],
+             owner:[['currency_rupee','6 students yet to pay','₹27,000 pending'],['person_add','3 new enquiries','All for the weekend batch']] }
+  };
+  var PRESET_ORDER = ['salon','gym','wedding','clinic','fest','studio'];
+  var AVATAR = { owner:'You', staff:'RT', client:'AS' };
+  var JOURNEY_CHIPS = ['New lead','First session booked','Plan picked','Paid','Handed over','Renewed'];
+
+  var state = { preset:'salon', mods:PRESETS.salon.mods.slice(), custom:false, role:'owner' };
+
+  /* ---- Phone ---- */
+  function buildPhone(el){
+    el.innerHTML =
+      '<div class="ph-screen">' +
+        '<div class="ph-island"></div>' +
+        '<div class="ph-status"><span>9:41</span><span><span class="ms">signal_cellular_alt</span> <span class="ms">wifi</span> <span class="ms">battery_full</span></span></div>' +
+        '<div class="ph-head"><span class="ph-mark"></span><span class="ph-names"><span class="ph-name"></span><span class="ph-sub"></span></span><span class="ph-avatar"></span></div>' +
+        '<div class="ph-card"><span class="ph-card-l"></span><span class="ph-card-m"></span><span class="ph-card-s"></span></div>' +
+        '<div class="ph-tiles"></div>' +
+        '<div class="ph-feed"></div>' +
+        '<div class="ph-tabs"></div>' +
+      '</div>';
+  }
+  function roleItems(ids, role){
+    var out = [];
+    ids.forEach(function(id){ var m = MODULES[id]; if (m && m.r[role]) out.push({ id:id, label:m.r[role], icon:m.i }); });
+    return out;
+  }
+  function makeTile(it){
+    var d = document.createElement('div');
+    d.className = 'ph-tile'; d.dataset.id = it.id;
+    d.innerHTML = '<span class="ms"></span><span class="tl"></span>';
+    fillTile(d, it); return d;
+  }
+  function fillTile(d, it){ d.firstChild.textContent = it.icon; d.lastChild.textContent = it.label; }
+
+  function setTiles(box, items, animate){
+    var MAX = 9, list = items;
+    if (items.length > MAX){ list = items.slice(0, MAX - 1).concat([{ id:'more', label:'+' + (items.length - MAX + 1) + ' more', icon:'more_horiz' }]); }
+    var existing = {}; $$('.ph-tile:not(.leaving)', box).forEach(function(n){ existing[n.dataset.id] = n; });
+    var canAnim = animate && G && !reduce;
+    var first = {};
+    if (canAnim) Object.keys(existing).forEach(function(id){ first[id] = existing[id].getBoundingClientRect(); });
+    var keep = {}; list.forEach(function(it){ keep[it.id] = true; });
+    var leaving = Object.keys(existing).filter(function(id){ return !keep[id]; }).map(function(id){ return existing[id]; });
+    var bRect = box.getBoundingClientRect();
+    leaving.forEach(function(n){
+      if (!canAnim){ n.remove(); return; }
+      var r = n.getBoundingClientRect();
+      n.classList.add('leaving');
+      n.style.position = 'absolute'; n.style.left = (r.left - bRect.left) + 'px'; n.style.top = (r.top - bRect.top) + 'px';
+      n.style.width = r.width + 'px'; n.style.height = r.height + 'px'; n.style.zIndex = '0';
+    });
+    var entering = [];
+    list.forEach(function(it){
+      var n = existing[it.id];
+      if (!n){ n = makeTile(it); entering.push(n); } else { fillTile(n, it); }
+      box.appendChild(n);
+    });
+    leaving.forEach(function(n){ box.appendChild(n); });
+    if (!canAnim) return;
+    if (leaving.length) G.to(leaving, { scale:.55, opacity:0, duration:.2, ease:'power2.in', onComplete:function(){ leaving.forEach(function(n){ n.remove(); }); } });
+    Object.keys(first).forEach(function(id){
+      if (!keep[id]) return;
+      var n = existing[id], a = first[id], b = n.getBoundingClientRect();
+      var dx = a.left - b.left, dy = a.top - b.top;
+      if (Math.abs(dx) > .5 || Math.abs(dy) > .5) G.fromTo(n, { x:dx, y:dy }, { x:0, y:0, duration:.45, ease:'power3.out', overwrite:'auto' });
+    });
+    if (entering.length) G.fromTo(entering, { scale:.5, opacity:0 }, { scale:1, opacity:1, duration:.42, ease:'back.out(1.8)', stagger:.035, delay:.08, overwrite:'auto' });
+  }
+
+  function setTabs(box, items){
+    var tabs = [{ label:'Home', icon:'home' }].concat(items.slice(0, 3));
+    while (tabs.length < 4) tabs.push({ label:'More', icon:'more_horiz' });
+    box.innerHTML = tabs.map(function(t, i){ return '<span class="ph-tab' + (i === 0 ? ' on' : '') + '"><span class="ms">' + t.icon + '</span><span>' + t.label + '</span></span>'; }).join('');
+  }
+
+  function swapText(els, values, animate){
+    if (!animate || !G || reduce){ els.forEach(function(e, i){ e.textContent = values[i]; }); return; }
+    var changed = els.filter(function(e, i){ return e.textContent !== values[i]; });
+    if (!changed.length) return;
+    G.killTweensOf(changed);
+    G.to(changed, { opacity:0, y:-5, duration:.14, ease:'power1.in', onComplete:function(){
+      els.forEach(function(e, i){ e.textContent = values[i]; });
+      G.fromTo(changed, { opacity:0, y:7 }, { opacity:1, y:0, duration:.32, ease:'power3.out', stagger:.035 });
+    } });
+  }
+
+  function renderPhone(el, presetId, ids, role, animate){
+    var p = PRESETS[presetId];
+    var items = roleItems(ids, role);
+    swapText([$('.ph-name', el), $('.ph-sub', el), $('.ph-mark', el), $('.ph-avatar', el)], [p.name, p.sub, p.mark, AVATAR[role]], animate);
+    swapText([$('.ph-card-l', el), $('.ph-card-m', el), $('.ph-card-s', el)], p.card[role], animate);
+    setTiles($('.ph-tiles', el), items, animate);
+    setTabs($('.ph-tabs', el), items);
+    var feed = $('.ph-feed', el), rows = (FEED[presetId] || {})[role] || [];
+    var html = rows.map(function(r){ return '<div class="ph-row"><span class="ms">' + r[0] + '</span><span><b>' + r[1] + '</b><i>' + r[2] + '</i></span></div>'; }).join('');
+    if (feed.innerHTML !== html){
+      feed.innerHTML = html;
+      if (animate && G && !reduce && feed.children.length) G.fromTo(feed.children, { opacity:0, y:8 }, { opacity:1, y:0, duration:.4, ease:'power3.out', stagger:.05, delay:.12 });
+    }
+  }
+
+  /* ---- Hero word ---- */
+  var swapBox = $('#swap');
+  function swapWord(word){
+    var cur = $('.swap-word:not(.old)', swapBox);
+    if (!cur || cur.textContent === word) return;
+    $$('.swap-word.old', swapBox).forEach(function(n){ n.remove(); });
+    if (!G || reduce){ cur.textContent = word; return; }
+    G.killTweensOf(swapBox);
+    var w0 = swapBox.getBoundingClientRect().width;
+    cur.classList.add('old');
+    var nw = document.createElement('span'); nw.className = 'swap-word'; nw.textContent = word;
+    swapBox.appendChild(nw);
+    swapBox.style.width = 'auto';
+    var w1 = swapBox.getBoundingClientRect().width;
+    swapBox.style.width = w0 + 'px';
+    G.to(swapBox, { width:w1, duration:.55, ease:'power3.inOut', onComplete:function(){ swapBox.style.width = ''; } });
+    G.to(cur, { yPercent:-105, duration:.38, ease:'power2.in', onComplete:function(){ cur.remove(); } });
+    G.fromTo(nw, { yPercent:105 }, { yPercent:0, duration:.55, ease:'power3.out', delay:.08 });
+  }
+
+  /* ---- Chips ---- */
+  $$('[data-chips]').forEach(function(box){
+    box.innerHTML = PRESET_ORDER.map(function(id){ return '<button type="button" class="chip" data-preset="' + id + '" aria-pressed="' + (id === state.preset) + '">' + PRESETS[id].chip + '</button>'; }).join('');
+  });
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-preset]');
+    if (b) { setPreset(b.dataset.preset, true); return; }
+    /* In-page links: smooth scroll in JS (CSS smooth scrolling breaks ScrollTrigger measurements) */
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1), target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    e.preventDefault();
+    var y = id === 'top' ? 0 : target.getBoundingClientRect().top + window.pageYOffset - 72;
+    window.scrollTo({ top:y, behavior: reduce ? 'auto' : 'smooth' });
+    if (id === 'talk') setTimeout(function(){ $('#t-name').focus({ preventScroll:true }); }, reduce ? 0 : 600);
+  });
+
+  /* ---- Keys ---- */
+  var keysBox = $('#keys');
+  keysBox.innerHTML = ORDER.map(function(id){
+    var m = MODULES[id];
+    return '<button type="button" class="key" data-key="' + id + '" aria-pressed="false"><span class="ms" aria-hidden="true">' + m.i + '</span><span class="key-l">' + m.n + '</span><span class="sw" aria-hidden="true"></span></button>';
+  }).join('');
+  var descEl = $('#key-desc');
+  function showDesc(id){ var m = MODULES[id]; descEl.innerHTML = '<b>' + m.n + '.</b> ' + m.d; }
+  keysBox.addEventListener('click', function(e){
+    var k = e.target.closest('[data-key]'); if (!k) return;
+    stopCycle();
+    var id = k.dataset.key, at = state.mods.indexOf(id);
+    if (at > -1) state.mods.splice(at, 1); else state.mods.push(id);
+    state.mods.sort(function(a, b){ return ORDER.indexOf(a) - ORDER.indexOf(b); });
+    state.custom = true;
+    showDesc(id);
+    renderConfig(true);
+  });
+  keysBox.addEventListener('pointerover', function(e){ var k = e.target.closest('[data-key]'); if (k) showDesc(k.dataset.key); });
+  keysBox.addEventListener('focusin', function(e){ var k = e.target.closest('[data-key]'); if (k) showDesc(k.dataset.key); });
+
+  /* ---- Role toggle ---- */
+  $$('.seg [data-role]').forEach(function(b){
+    b.addEventListener('click', function(){ state.role = b.dataset.role; renderConfig(true); });
+  });
+
+  /* ---- Render ---- */
+  var heroPhone = $('#hero-phone'), cfgPhone = $('#cfg-phone');
+  buildPhone(heroPhone); buildPhone(cfgPhone);
+
+  function renderConfig(animate){
+    var p = PRESETS[state.preset];
+    $$('.key', keysBox).forEach(function(k){ k.setAttribute('aria-pressed', String(state.mods.indexOf(k.dataset.key) > -1)); });
+    $('#cfg-count').textContent = state.mods.length;
+    $('#cfg-count-l').textContent = (state.mods.length === 1 ? 'module on' : 'modules on') + (state.custom ? ', edited from ' + p.chip : '');
+    $$('.seg [data-role]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.role === state.role)); b.textContent = p.roles[b.dataset.role]; });
+    renderPhone(cfgPhone, state.preset, state.mods, state.role, animate);
+  }
+
+  var formBiz = $('#t-biz');
+  function setPreset(id, byUser){
+    if (byUser) stopCycle();
+    var p = PRESETS[id];
+    var changed = id !== state.preset;
+    state.preset = id;
+    state.mods = p.mods.slice(); state.custom = false;
+    root.style.setProperty('--accent', p.accent);
+    $$('[data-preset]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.preset === id)); });
+    swapWord(p.word);
+    renderPhone(heroPhone, id, p.mods, 'client', true);
+    renderConfig(true);
+    showDesc(state.mods[0]);
+    $$('[data-preset-name]').forEach(function(n){ n.textContent = p.name; });
+    if (p.nouns) $$('[data-noun]').forEach(function(n){ n.textContent = p.nouns[n.dataset.noun]; });
+    if (!formBiz.dataset.touched) formBiz.value = id;
+    if (byUser && changed) $('#live').textContent = 'Showing ' + p.name + ', a ' + p.word + ' app with ' + roleItems(p.mods, 'client').map(function(x){ return x.label; }).join(', ') + '.';
+    if (cycling) restartChipTimer();
+  }
+
+  /* ---- Auto-cycle in the hero until someone picks ---- */
+  var cycling = !reduce, heroVisible = true, hovering = false, timer = null;
+  function restartChipTimer(){
+    $$('.chip.timing').forEach(function(c){ c.classList.remove('timing'); });
+    if (!cycling) return;
+    var c = $('[data-chips="hero"] [data-preset="' + state.preset + '"]');
+    void c.offsetWidth; c.classList.add('timing');
+  }
+  function tick(){
+    if (!cycling || !heroVisible || hovering || document.hidden) return;
+    var i = PRESET_ORDER.indexOf(state.preset);
+    setPreset(PRESET_ORDER[(i + 1) % PRESET_ORDER.length], false);
+  }
+  function startTimer(){ clearInterval(timer); if (cycling) timer = setInterval(tick, CYCLE_MS); restartChipTimer(); }
+  function stopCycle(){ if (!cycling) return; cycling = false; clearInterval(timer); restartChipTimer(); }
+  var heroStage = $('.hero-stage');
+  heroStage.addEventListener('pointerenter', function(){ hovering = true; clearInterval(timer); $$('.chip.timing').forEach(function(c){ c.classList.remove('timing'); }); });
+  heroStage.addEventListener('pointerleave', function(){ hovering = false; startTimer(); });
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){
+      heroVisible = en[0].isIntersecting;
+      if (heroVisible && !hovering) startTimer(); else { clearInterval(timer); }
+    }, { threshold:.35 }).observe($('#hero'));
+    var nav = $('#nav');
+    new IntersectionObserver(function(en){ nav.classList.toggle('scrolled', !en[0].isIntersecting); }, { rootMargin:'-64px 0px 0px 0px' }).observe($('.hero-copy'));
+  }
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && heroVisible) startTimer(); });
+
+  /* initial paint */
+  renderPhone(heroPhone, state.preset, PRESETS[state.preset].mods, 'client', false);
+  renderConfig(false);
+  showDesc(state.mods[0]);
+
+  /* ---- QR codes ---- */
+  function qr(el, text){
+    if (!el) return;
+    if (!window.qrcode){ el.textContent = text; el.style.fontSize = '12px'; el.style.wordBreak = 'break-all'; return; }
+    var q = window.qrcode(0, 'M'); q.addData(text); q.make();
+    var n = q.getModuleCount(), d = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + c + ' ' + r + 'h1v1h-1z';
+    el.innerHTML = '<svg viewBox="-2 -2 ' + (n + 4) + ' ' + (n + 4) + '" shape-rendering="crispEdges" role="img" aria-label="QR code"><path d="' + d + '" fill="currentColor"/></svg>';
+  }
+  $('#dl-android').href = LINKS.android;
+  $('#dl-ios').href = LINKS.ios;
+  qr($('#dl-qr'), LINKS.android);
+  qr($('#pass-qr'), 'NEXSTEP SAMPLE PASS: Sudha Iyer, Room 214');
+
+  /* ---- Pass flip ---- */
+  var pass = $('#pass');
+  $$('[data-flip]', pass).forEach(function(b){ b.addEventListener('click', function(){ pass.classList.toggle('flipped'); }); });
+
+  /* ---- FAQ open/close ---- */
+  $$('.qa details').forEach(function(d){
+    var s = $('summary', d), body = $('.qa-a', d);
+    s.addEventListener('click', function(e){
+      if (reduce || !body.animate) return;
+      e.preventDefault();
+      if (d.open){
+        var h = body.offsetHeight;
+        body.animate([{ height:h + 'px', opacity:1 }, { height:'0px', opacity:0 }], { duration:220, easing:'cubic-bezier(.2,.8,.2,1)' }).onfinish = function(){ d.open = false; };
+      } else {
+        d.open = true;
+        var h2 = body.offsetHeight;
+        body.animate([{ height:'0px', opacity:0 }, { height:h2 + 'px', opacity:1 }], { duration:300, easing:'cubic-bezier(.2,.8,.2,1)' });
+      }
+    });
+  });
+
+  /* ---- Form (prototype: not connected to a backend yet) ---- */
+  formBiz.addEventListener('change', function(){ formBiz.dataset.touched = '1'; });
+  $('#talk').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('#t-name').value.trim(), phone = $('#t-phone').value.replace(/\D/g, '');
+    if (phone.length === 12 && phone.indexOf('91') === 0) phone = phone.slice(2);
+    var ok = true;
+    $('#f-name').classList.toggle('bad', !name); $('#e-name').textContent = name ? '' : 'Enter your name.';
+    if (!name) ok = false;
+    var phoneOk = phone.length === 10;
+    $('#f-phone').classList.toggle('bad', !phoneOk); $('#e-phone').textContent = phoneOk ? '' : 'Enter a 10-digit mobile number.';
+    if (!phoneOk) ok = false;
+    if (!ok){ (name ? $('#t-phone') : $('#t-name')).focus(); return; }
+    // TODO: send { name, phone, business } to the NexStep leads API.
+    var biz = formBiz.options[formBiz.selectedIndex].text.toLowerCase();
+    $('#talk-form').hidden = true; $('#talk-done').hidden = false;
+    $('#done-title').textContent = 'Thanks, ' + name.split(' ')[0] + '.';
+    $('#done-text').textContent = "We'll call you on " + phone.replace(/(\d{5})(\d{5})/, '$1 $2') + ' to set up ' + biz + ' on NexStep.';
+  });
+
+  /* ---- Footer name: the t drops out ---- */
+  var word = $('#word'), tEl = $('.t', word), w2 = $('.w2', word);
+  function dropT(){
+    if (!G || reduce){ tEl.style.display = 'none'; return; }
+    G.killTweensOf([tEl, w2]);
+    tEl.style.display = 'inline-block'; G.set(tEl, { y:0, rotation:0, opacity:1 }); G.set(w2, { x:0 });
+    var tw = tEl.getBoundingClientRect().width;
+    G.timeline({ onComplete:function(){ tEl.style.display = 'none'; G.set(w2, { x:0 }); } })
+      .to(tEl, { y:'-0.12em', rotation:-10, duration:.22, ease:'power2.out' })
+      .to(tEl, { y:'1.6em', rotation:38, opacity:0, duration:.6, ease:'power3.in' })
+      .to(w2, { x:-tw, duration:.55, ease:'back.out(1.5)' }, '-=.32');
+  }
+  word.addEventListener('click', dropT);
+
+  /* ---- Scroll choreography ---- */
+  function intro(){
+    root.classList.add('ready');
+    if (!G || reduce) return;
+    G.timeline({ defaults:{ ease:'power3.out' } })
+      .from('.hero h1 .l1, .hero h1 .l2', { yPercent:45, opacity:0, duration:.8, stagger:.08 })
+      .from('.hero .lead, .hero .cta-row, .hero .picker', { y:16, opacity:0, duration:.6, stagger:.06 }, '-=.55')
+      .from('.stairs-bg', { scaleY:0, duration:.9, ease:'expo.out' }, .1)
+      .from('#hero-phone', { y:70, rotation:3, opacity:0, duration:1.05, ease:'expo.out' }, .16)
+      .from('#hero-phone .ph-tile', { scale:.5, opacity:0, duration:.45, ease:'back.out(1.8)', stagger:.04, clearProps:'transform,opacity' }, .62);
+  }
+  intro();
+
+  if (G && ST && !reduce){
+    var mm = G.matchMedia();
+
+    /* mess: fragments fly into the app icon */
+    mm.add('(min-width: 0px)', function(){
+      var field = $('.mess-field'), frags = $$('.frag', field), icon = $('.appicon'), tile = $('.appicon-tile');
+      frags = frags.filter(function(f){ return getComputedStyle(f).display !== 'none'; });
+      function cx(){ return icon.offsetLeft; }
+      function cy(){ return icon.offsetTop - $('.appicon-name').offsetHeight / 2; }
+      var tl = G.timeline({ scrollTrigger:{ trigger:'.mess', start:'top top', end:'+=140%', pin:true, scrub:.6, invalidateOnRefresh:true } });
+      G.set('.mess-b', { opacity:.18 });
+      frags.forEach(function(f, i){
+        tl.to(f, {
+          x:function(){ return cx() - (f.offsetLeft + f.offsetWidth / 2); },
+          y:function(){ return cy() - (f.offsetTop + f.offsetHeight / 2); },
+          rotation:0, scale:.12, opacity:0, ease:'power2.in', duration:1
+        }, i * .09);
+      });
+      tl.to('.mess-a', { opacity:.18, duration:.35 }, .55)
+        .to('.mess-b', { opacity:1, duration:.35 }, .55)
+        .to(tile, { scale:1.14, duration:.25, ease:'power2.out' }, .62)
+        .to(tile, { scale:1, duration:.4, ease:'back.out(3)' }, .87)
+        .fromTo('.mess-end li', { opacity:0, y:16, scale:.85 }, { opacity:1, y:0, scale:1, duration:.3, stagger:.06, ease:'back.out(2)' }, 1.05);
+    });
+
+    /* journey: Riya hops up the stairs (desktop) */
+    var stair = $('#stair'), riya = $('#riya'), chip = $('#riya-chip'), steps = $$('.st', stair);
+    var lastIdx = -1;
+    function setStep(idx){
+      if (idx === lastIdx) return; lastIdx = idx;
+      steps.forEach(function(s, i){ s.classList.toggle('on', i <= idx); });
+      chip.textContent = JOURNEY_CHIPS[Math.max(0, idx)];
+    }
+    mm.add('(min-width: 901px)', function(){
+      function pt(i){ var b = $('.st-block', steps[i]); return { x:b.offsetLeft + b.offsetWidth / 2 - riya.offsetWidth / 2, y:b.offsetTop - riya.offsetHeight - 8 }; }
+      var tl = G.timeline({ scrollTrigger:{ trigger:stair, start:'bottom bottom', end:'top 22%', scrub:.6, invalidateOnRefresh:true,
+        onUpdate:function(self){ setStep(Math.min(5, Math.floor(self.progress * 5.999))); } } });
+      tl.set(riya, { x:function(){ return pt(0).x; }, y:function(){ return pt(0).y; } }, 0);
+      for (var i = 1; i < 6; i++){
+        (function(i){
+          tl.to(riya, { x:function(){ return pt(i).x; }, duration:1, ease:'none' }, i - 1)
+            .to(riya, { y:function(){ return Math.min(pt(i - 1).y, pt(i).y) - 46; }, duration:.5, ease:'power2.out' }, i - 1)
+            .to(riya, { y:function(){ return pt(i).y; }, duration:.5, ease:'power2.in' }, i - .5);
+        })(i);
+      }
+      setStep(0);
+    });
+    mm.add('(max-width: 900px)', function(){
+      steps.forEach(function(s){
+        ST.create({ trigger:s, start:'top 78%', onEnter:function(){ s.classList.add('on'); }, onLeaveBack:function(){ s.classList.remove('on'); } });
+      });
+    });
+
+    /* gentle lift for headings (position only, so content is never hidden) */
+    $$('.rv').forEach(function(el){
+      G.from(el, { y:34, duration:.9, ease:'power3.out', scrollTrigger:{ trigger:el, start:'top 92%', once:true } });
+    });
+
+    /* footer name */
+    ST.create({ trigger:'.foot', start:'top 85%', once:true, onEnter:function(){ setTimeout(dropT, 250); } });
+
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ ST.refresh(); });
+  } else {
+    $$('.st').forEach(function(s){ s.classList.add('on'); });
+    if (tEl) tEl.style.display = 'none';
+  }
+
+  startTimer();
+})();
+</script>
